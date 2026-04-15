@@ -23,8 +23,12 @@ def add(desc):
     return(f"Task added successfully ID:{task["id"]}")
 
 def update(task_id, new_desc):
+    now_string = datetime.now().strftime("%d/%m/%Y %H:%M") 
+    
     task_to_update = all_tasks[task_id] 
     task_to_update["description"] = new_desc
+    task_to_update["updatedAt"] = now_string
+
 
     with open("tasks.json", "w") as file:
         json.dump(all_tasks, file, indent=4)
