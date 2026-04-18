@@ -1,8 +1,14 @@
 from datetime import datetime
 import json
+import os
 
-with open("tasks.json", "r") as file:
-    all_tasks = json.load(file)
+if os.path.exists("tasks.json"):
+    with open("tasks.json", "r") as file:
+        all_tasks = json.load(file)
+else:
+    all_tasks = []
+    with open("tasks.json", "w") as file:
+        json.dump(all_tasks, file)
 
 def add(desc): 
     now_string = datetime.now().strftime("%d/%m/%Y %H:%M") 
@@ -20,11 +26,11 @@ def add(desc):
     with open("tasks.json", "w") as file:
         json.dump(all_tasks, file, indent=4)
 
-    return(f"Task added successfully ID:{task["id"]}")
+    print(f"Task added successfully ID:{task["id"]}")
 
 def update(task_id, new_desc):
     now_string = datetime.now().strftime("%d/%m/%Y %H:%M") 
-    
+
     task_to_update = all_tasks[task_id] 
     task_to_update["description"] = new_desc
     task_to_update["updatedAt"] = now_string
@@ -49,17 +55,7 @@ def list():
     for i in range(0, len(all_tasks)):
         print(all_tasks[i]["description"])
 
-def list_done():
+def list_some(status):
     for i in range(0, len(all_tasks)):
-        if all_tasks[i]["status"] == "done":
-            print(all_tasks[i]["description"])
-
-def list_todo():
-    for i in range(0, len(all_tasks)):
-        if all_tasks[i]["status"] == "todo":
-            print(all_tasks[i]["description"])
-
-def list_in_progress():
-    for i in range(0, len(all_tasks)):
-        if all_tasks[i]["status"] == "in-progress":
+        if all_tasks[i]["status"] == status:
             print(all_tasks[i]["description"])
